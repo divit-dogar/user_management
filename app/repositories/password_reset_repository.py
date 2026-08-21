@@ -30,10 +30,11 @@ class PasswordResetRepository:
                 PasswordResetOTP.user_id == user_id,
                 PasswordResetOTP.is_used == False,
             )
+            
             .order_by(
                 PasswordResetOTP.created_at.desc()
             )
-            .first()
+           .first()
         )
 
     def mark_as_used(

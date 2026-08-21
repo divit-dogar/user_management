@@ -79,9 +79,11 @@ def register_user(
         )
 
     except ValidationError as exc:
+        error = exc.errors()[0]
+
         raise HTTPException(
             status_code=422,
-            detail=exc.errors(),
+            detail=error["msg"],
         )
 
     print("PROFILE PIC:", profile_pic)
@@ -352,7 +354,7 @@ def reset_password(
             detail="Invalid OTP",
         )
 
-    # 6. Check new password is different
+    # Check new password is different
     # from the current password
     if verify_password(
         request.new_password,
